@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="${restaurant.name} + ' - レビュー一覧'">レビュー一覧</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+
+  <h1 th:text="${restaurant.name} + ' のレビュー一覧'" class="mb-3">レビュー一覧</h1>
+
+  <div class="nagoyameshi-flex-end mb-2">
+    <a class="nagoyameshi-btn" th:href="@{'/restaurants/' + ${restaurant.id} + '/reviews/register'}">レビューを書く</a>
+  </div>
+
+  <div th:if="${reviewPage.content.size() == 0}" class="alert-info p-2 mb-3">
+    <p>まだレビューはありません。</p>
+  </div>
+
+  <div th:each="review : ${reviewPage.content}" class="mb-4 p-3" style="border: 1px solid #ccc; border-radius: 4px;">
+    <p><strong th:text="${review.user.name}">ユーザー名</strong> さんのレビュー</p>
+    <p>評価: 
+      <span class="nagoyameshi-star" th:text="${'★'.repeat(review.rating)}"></span>
+      <span th:text="5 - review.rating >= 1 ? '☆'.repeat(5 - review.rating) : ''"></span>
+    </p>
+    <p th:text="${review.content}" class="nagoyameshi-pre-wrap mb-2">レビュー本文</p>
+    <p><small th:text="${#dates.format(review.createdAt, 'yyyy-MM-dd HH:mm')}">投稿日</small></p>
+
+    <div class="nagoyameshi-action-links" 
+         th:if="${#authentication.principal.user.id == review.user.id or #authentication.principal.user.roles.?[name == 'ROLE_ADMIN'].size() > 0}">
+      <a class="nagoyameshi-btn" th:href="@{'/restaurants/' + ${restaurant.id} + '/reviews/' + ${review.id} + '/edit'}">編集</a>
+      <form th:action="@{'/restaurants/' + ${restaurant.id} + '/reviews/' + ${review.id} + '/delete'}" method="post" style="display:inline;">
+        <button type="submit" class="nagoyameshi-btn-danger" onclick="return confirm('レビューを削除します。よろしいですか？');">削除</button>
+      </form>
+    </div>
+  </div>
+
+  <nav>
+    <ul class="pagination nagoyameshi-flex-end">
+      <li th:if="${reviewPage.hasPrevious()}" class="page-item">
+        <a class="nagoyameshi-page-link" th:href="@{'/restaurants/' + ${restaurant.id} + '/reviews?page=' + (${reviewPage.number} - 1)}">前へ</a>
+      </li>
+      <li>
+        <span class="nagoyameshi-page-link">ページ <span th:text="${reviewPage.number + 1}"></span> / <span th:text="${reviewPage.totalPages}"></span></span>
+      </li>
+      <li th:if="${reviewPage.hasNext()}" class="page-item">
+        <a class="nagoyameshi-page-link" th:href="@{'/restaurants/' + ${restaurant.id} + '/reviews?page=' + (${reviewPage.number} + 1)}">次へ</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="mt-3">
+    <a class="nagoyameshi-link-danger" th:href="@{'/restaurants/' + ${restaurant.id}}">店舗詳細へ戻る</a>
+  </div>
+
+  <footer>
+    <p class="text-center">© 2025 なごや飯サイト</p>
+  </footer>
+
+</body>
+</html>

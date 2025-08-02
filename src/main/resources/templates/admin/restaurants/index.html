@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>レストラン一覧</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="nagoyameshi-wrapper">
+
+<div class="nagoyameshi-container container">
+    <h1>レストラン一覧</h1>
+
+    <form method="get" th:action="@{/admin/restaurants}" class="nagoyameshi-search-form mb-3">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="キーワード検索" class="form-control" />
+        <button type="submit" class="btn nagoyameshi-btn mt-2">検索</button>
+    </form>
+
+    <div th:if="${successMessage}" class="alert alert-info" th:text="${successMessage}"></div>
+
+    <table class="table nagoyameshi-table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>名前</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="restaurant : ${restaurantPage.content}">
+                <td th:text="${restaurant.id}"></td>
+                <td th:text="${restaurant.name}"></td>
+                <td class="nagoyameshi-action-links">
+                    <a th:href="@{|/admin/restaurants/${restaurant.id}|}">詳細</a>
+                    <a th:href="@{|/admin/restaurants/${restaurant.id}/edit|}">編集</a>
+                    <form th:action="@{|/admin/restaurants/${restaurant.id}/delete|}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm nagoyameshi-btn-danger">削除</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/admin/restaurants/register}" class="btn nagoyameshi-btn">新規登録</a>
+</div>
+
+</body>
+</html>

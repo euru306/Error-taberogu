@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>レストラン一覧</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+  <div class="container nagoyameshi-container">
+    <h1>レストラン一覧</h1>
+
+    <form method="get" th:action="@{/restaurants}" class="nagoyameshi-search-form">
+      <input type="text" name="keyword" placeholder="キーワードで検索" th:value="${keyword}" />
+      <button type="submit" class="nagoyameshi-btn">検索</button>
+    </form>
+
+    <table class="nagoyameshi-table" th:if="${!restaurantPage.empty}">
+      <thead>
+        <tr>
+          <th>名前</th>
+          <th>住所</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="restaurant : ${restaurantPage.content}">
+          <td>
+            <a th:href="@{/restaurants/{id}(id=${restaurant.id})}" th:text="${restaurant.name}"></a>
+          </td>
+          <td th:text="${restaurant.address}"></td>
+          <td>
+            <a th:href="@{/restaurants/{id}/edit(id=${restaurant.id})}">編集</a>
+            <form th:action="@{/restaurants/{id}/delete(id=${restaurant.id})}" method="post" style="display:inline">
+              <button class="nagoyameshi-btn-danger" type="submit" onclick="return confirm('削除してもよろしいですか？');">削除</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p th:if="${restaurantPage.empty}">レストランが見つかりません。</p>
+
+    <!-- ページネーション -->
+    <div>
+      <ul>
+        <li th:if="${restaurantPage.hasPrevious()}">
+          <a class="nagoyameshi-page-link" th:href="@{/restaurants(page=${restaurantPage.number - 1}, keyword=${keyword})}">前へ</a>
+        </li>
+        <li th:each="pageNum : ${#numbers.sequence(0, restaurantPage.totalPages -1)}"
+            th:classappend="${pageNum == restaurantPage.number} ? 'nagoyameshi-active'">
+          <a class="nagoyameshi-page-link" th:href="@{/restaurants(page=${pageNum}, keyword=${keyword})}" th:text="${pageNum + 1}"></a>
+        </li>
+        <li th:if="${restaurantPage.hasNext()}">
+          <a class="nagoyameshi-page-link" th:href="@{/restaurants(page=${restaurantPage.number + 1}, keyword=${keyword})}">次へ</a>
+        </li>
+      </ul>
+    </div>
+
+    <p><a href="/restaurants/new" class="nagoyameshi-btn">新規登録</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>予約一覧</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+  <div class="container nagoyameshi-container">
+    <h1>予約一覧</h1>
+
+    <div th:if="${reservationPage.empty}">
+      <p>予約はありません。</p>
+    </div>
+
+    <div th:if="${!reservationPage.empty}">
+      <table class="nagoyameshi-table">
+        <thead>
+          <tr>
+            <th>レストラン名</th>
+            <th>予約日時</th>
+            <th>人数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="reservation : ${reservationPage.content}">
+            <td>
+              <a th:href="@{/restaurants/{id}(id=${reservation.restaurant.id})}" th:text="${reservation.restaurant.name}"></a>
+            </td>
+            <td th:text="${#temporals.format(reservation.reservationDateTime, 'yyyy/MM/dd HH:mm')}"></td>
+            <td th:text="${reservation.numberOfPeople}"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ページネーション -->
+      <div>
+        <ul>
+          <li th:if="${reservationPage.hasPrevious()}">
+            <a class="nagoyameshi-page-link" th:href="@{/reservations(page=${reservationPage.number - 1})}">前へ</a>
+          </li>
+          <li th:each="pageNum : ${#numbers.sequence(0, reservationPage.totalPages -1)}"
+              th:classappend="${pageNum == reservationPage.number} ? 'nagoyameshi-active'">
+            <a class="nagoyameshi-page-link" th:href="@{/reservations(page=${pageNum})}"
+               th:text="${pageNum + 1}"></a>
+          </li>
+          <li th:if="${reservationPage.hasNext()}">
+            <a class="nagoyameshi-page-link" th:href="@{/reservations(page=${reservationPage.number + 1})}">次へ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

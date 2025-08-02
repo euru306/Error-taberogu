@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <th:block th:replace="fragment :: meta"></th:block>
+    <th:block th:replace="fragment :: styles"></th:block>
+    <title>なごや飯 - 店舗一覧</title>
+</head>
+<body>
+    <div class="nagoyameshi-wrapper">
+        <!-- ヘッダー -->
+        <header th:replace="fragment :: header"></header>
+        
+        <main class="container pt-4 pb-5 nagoyameshi-container">
+            <!-- メッセージ表示 -->
+            <div th:if="${successMessage}" class="alert alert-info" th:text="${successMessage}"></div>
+
+            <!-- 検索フォーム -->
+            <div class="d-flex justify-content-center mb-4">
+                <form method="post" th:action="@{/restaurants}" class="nagoyameshi-search-form w-75">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            name="keyword" 
+                            th:value="${keyword}" 
+                            placeholder="店舗名・エリア・料理名" 
+                            aria-label="検索キーワード">
+                        <button type="submit" class="btn text-white shadow-sm nagoyameshi-btn">検索</button> 
+                    </div>               
+                </form>                        
+            </div>
+
+            
+        </main>
+        
+        <!-- フッター -->
+        <footer th:replace="fragment :: footer"></footer>
+    </div>    
+    
+    <th:block th:replace="fragment :: scripts"></th:block>
+</body>
+</html>

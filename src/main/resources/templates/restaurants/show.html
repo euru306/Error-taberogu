@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="${restaurant.name} + ' の詳細'">レストラン詳細</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+  <div class="container nagoyameshi-container">
+    <h1 th:text="${restaurant.name}">レストラン名</h1>
+
+    <p><strong>説明:</strong> <span th:text="${restaurant.description}"></span></p>
+    <p><strong>郵便番号:</strong> <span th:text="${restaurant.postalCode}"></span></p>
+    <p><strong>住所:</strong> <span th:text="${restaurant.address}"></span></p>
+    <p><strong>電話番号:</strong> <span th:text="${restaurant.phoneNumber}"></span></p>
+    <p><strong>カテゴリ:</strong> <span th:text="${restaurant.category != null ? restaurant.category.name : 'なし'}"></span></p>
+
+    <p><a th:href="@{/restaurants/{id}/edit(id=${restaurant.id})}">編集</a></p>
+    <p>
+      <form th:action="@{/restaurants/{id}/delete(id=${restaurant.id})}" method="post" onsubmit="return confirm('削除しますか？');">
+        <button class="nagoyameshi-btn-danger" type="submit">削除</button>
+      </form>
+    </p>
+	
+	<!-- レストラン詳細情報の下あたりに追加 -->
+
+	<h2>レビュー</h2>
+
+	<!-- レビュー投稿フォーム（ログインユーザーのみ表示） -->
+	<div th:if="${#authentication.principal != null}">
+	  <form th:action="@{/restaurants/{id}/reviews/create(id=${restaurant.id})}" method="post" th:object="${newReviewForm}">
+	    <textarea th:field="*{comment}" placeholder="レビューを入力"></textarea>
+	    <select th:field="*{rating}">
+	      <option value="5">★★★★★</option>
+	      <option value="4">★★★★☆</option>
+	      <option value="3">★★★☆☆</option>
+	      <option value="2">★★☆☆☆</option>
+	      <option value="1">★☆☆☆☆</option>
+	    </select>
+	    <button type="submit" class="nagoyameshi-btn">投稿</button>
+	  </form>
+	</div>
+
+	<!-- ログインしてなければログイン促す文言など -->
+
+	<!-- レビュー一覧 -->
+	<div th:each="review : ${restaurant.reviews}">
+	  <div>
+	    <p><strong th:text="${review.user.name}">投稿者名</strong>さん</p>
+	    <p th:text="${review.comment}">レビュー本文</p>
+	    <p>評価: <span th:text="${review.rating}">5</span> / 5</p>
+
+	    <!-- 投稿者または管理者のみ編集・削除表示 -->
+	    <div th:if="${#authentication.principal != null}">
+	      <div th:if="${#authentication.principal.id == review.user.id or #authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+	        <a th:href="@{/reviews/{id}/edit(id=${review.id})}">編集</a>
+	        <form th:action="@{/reviews/{id}/delete(id=${review.id})}" method="post" style="display:inline;">
+	          <button type="submit" class="nagoyameshi-btn-danger" onclick="return confirm('削除しますか？');">削除</button>
+	        </form>
+	      </div>
+	    </div>
+	  </div>
+	  <hr/>
+	</div>
+
+
+    <p><a href="/restaurants">一覧に戻る</a></p>
+  </div>
+</body>
+</html>

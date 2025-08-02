@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>予約確認</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+  <div class="container nagoyameshi-container">
+    <h1>予約内容の確認</h1>
+
+    <p><strong>レストラン名:</strong> <span th:text="${restaurant.name}"></span></p>
+    <p><strong>予約日時:</strong> <span th:text="${#temporals.format(reservationRegisterForm.reservationDateTime, 'yyyy/MM/dd HH:mm')}"></span></p>
+    <p><strong>人数:</strong> <span th:text="${reservationRegisterForm.numberOfPeople}"></span></p>
+
+    <form th:action="@{/restaurants/{id}/reservations/create(id=${restaurant.id})}" th:object="${reservationRegisterForm}" method="post">
+      <button class="nagoyameshi-btn" type="submit">予約を確定する</button>
+    </form>
+
+    <p><a th:href="@{/restaurants/{id}(id=${restaurant.id})}">戻る</a></p>
+  </div>
+</body>
+</html>

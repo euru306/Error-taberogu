@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>レストラン新規登録</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+  <div class="container nagoyameshi-container">
+    <h1>レストラン新規登録</h1>
+
+    <form th:action="@{/restaurants/create}" th:object="${restaurantRegisterForm}" method="post">
+      <div>
+        <label>名前</label>
+        <input type="text" th:field="*{name}" />
+        <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+      </div>
+
+      <div>
+        <label>説明</label>
+        <textarea th:field="*{description}"></textarea>
+        <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+      </div>
+
+      <div>
+        <label>郵便番号</label>
+        <input type="text" th:field="*{postalCode}" />
+        <p th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></p>
+      </div>
+
+      <div>
+        <label>住所</label>
+        <input type="text" th:field="*{address}" />
+        <p th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></p>
+      </div>
+
+      <div>
+        <label>電話番号</label>
+        <input type="text" th:field="*{phoneNumber}" />
+        <p th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></p>
+      </div>
+
+      <div>
+        <label>カテゴリ</label>
+        <select th:field="*{categoryId}">
+          <option value="" th:text="'選択してください'"></option>
+          <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+        </select>
+        <p th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></p>
+      </div>
+
+      <button type="submit" class="nagoyameshi-btn">登録</button>
+    </form>
+
+    <p><a href="/restaurants">一覧に戻る</a></p>
+  </div>
+</body>
+</html>

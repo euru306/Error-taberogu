@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>レストラン登録</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="nagoyameshi-wrapper">
+
+<div class="nagoyameshi-container container">
+    <h1>レストラン新規登録</h1>
+
+    <form th:action="@{/admin/restaurants/create}" th:object="${restaurantRegisterForm}" method="post">
+        <div class="mb-3">
+            <label>名前: <input type="text" th:field="*{name}" class="form-control" /></label>
+        </div>
+        <div class="mb-3">
+            <label>説明: <textarea th:field="*{description}" class="form-control"></textarea></label>
+        </div>
+        <div class="mb-3">
+            <label>価格帯: <input type="text" th:field="*{priceRange}" class="form-control" /></label>
+        </div>
+        <div class="mb-3">
+            <label>郵便番号: <input type="text" th:field="*{postalCode}" class="form-control" /></label>
+        </div>
+        <div class="mb-3">
+            <label>住所: <input type="text" th:field="*{address}" class="form-control" /></label>
+        </div>
+        <div class="mb-3">
+            <label>電話番号: <input type="text" th:field="*{phoneNumber}" class="form-control" /></label>
+        </div>
+        <div class="mb-3">
+            <label>カテゴリ:
+                <select th:field="*{categoryId}" class="form-control">
+                    <option value="">--選択してください--</option>
+                    <option th:each="cat : ${categoryList}"
+                            th:value="${cat.id}"
+                            th:text="${cat.name}">
+                    </option>
+                </select>
+            </label>
+        </div>
+        <div class="nagoyameshi-flex-end">
+            <button type="submit" class="btn nagoyameshi-btn">登録</button>
+        </div>
+    </form>
+
+    <div class="mt-3">
+        <a th:href="@{/admin/restaurants}" class="nagoyameshi-link-danger">一覧に戻る</a>
+    </div>
+</div>
+
+</body>
+</html>

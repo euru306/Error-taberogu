@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <title>ログイン</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+    <div class="container nagoyameshi-container">
+        <h1>ログイン</h1>
+
+        <form th:action="@{/login}" method="post">
+            <div>
+                <label for="username">メールアドレス</label>
+                <input type="text" id="username" name="username" required />
+            </div>
+            <div>
+                <label for="password">パスワード</label>
+                <input type="password" id="password" name="password" required />
+            </div>
+            <div>
+                <button class="nagoyameshi-btn" type="submit">ログイン</button>
+            </div>
+        </form>
+
+        <p>アカウントをお持ちでない方は <a th:href="@{/signup}">新規登録</a></p>
+        <p><a th:href="@{/password-reset/request}">パスワードを忘れた場合はこちら</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <title>お気に入り一覧</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+<div class="container nagoyameshi-container">
+    <h1>お気に入り一覧</h1>
+
+    <div th:if="${favorites.empty}">
+        <p>お気に入り登録がありません。</p>
+    </div>
+
+    <div th:if="${!favorites.empty}">
+        <table class="nagoyameshi-table">
+            <thead>
+                <tr>
+                    <th>レストラン名</th>
+                    <th>住所</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="favorite : ${favorites.content}">
+                    <td>
+                        <a th:href="@{/restaurants/{id}(id=${favorite.restaurant.id})}"
+                           th:text="${favorite.restaurant.name}"></a>
+                    </td>
+                    <td th:text="${favorite.restaurant.address}"></td>
+                    <td>
+                        <form th:action="@{/favorites/remove/{houseId}(houseId=${favorite.restaurant.id})}" method="post" th:object="${favorite}">
+                            <button class="nagoyameshi-btn-danger" type="submit">解除</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ページネーション -->
+        <div>
+            <ul>
+                <li th:if="${favorites.hasPrevious()}">
+                    <a class="nagoyameshi-page-link" th:href="@{/favorites(page=${favorites.number - 1})}">前へ</a>
+                </li>
+                <li th:each="pageNum : ${#numbers.sequence(0, favorites.totalPages -1)}"
+                    th:classappend="${pageNum == favorites.number} ? 'nagoyameshi-active'">
+                    <a class="nagoyameshi-page-link" th:href="@{/favorites(page=${pageNum})}"
+                       th:text="${pageNum + 1}"></a>
+                </li>
+                <li th:if="${favorites.hasNext()}">
+                    <a class="nagoyameshi-page-link" th:href="@{/favorites(page=${favorites.number + 1})}">次へ</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

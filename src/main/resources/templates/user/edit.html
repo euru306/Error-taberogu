@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+  <meta charset="UTF-8" />
+  <title>会員情報編集</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+
+  <h1>会員情報編集</h1>
+
+  <form th:action="@{/user/update}" th:object="${userEditForm}" method="post">
+    
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+      <label for="name">名前</label>
+      <input type="text" id="name" th:field="*{name}" required />
+      <div th:if="${#fields.hasErrors('name')}" class="alert-info" th:errors="*{name}">名前エラー</div>
+    </div>
+
+    <div>
+      <label for="furigana">ふりがな</label>
+      <input type="text" id="furigana" th:field="*{furigana}" required />
+      <div th:if="${#fields.hasErrors('furigana')}" class="alert-info" th:errors="*{furigana}">ふりがなエラー</div>
+    </div>
+
+    <div>
+      <label for="phoneNumber">電話番号</label>
+      <input type="text" id="phoneNumber" th:field="*{phoneNumber}" required />
+      <div th:if="${#fields.hasErrors('phoneNumber')}" class="alert-info" th:errors="*{phoneNumber}">電話番号エラー</div>
+    </div>
+
+    <div>
+      <label for="email">メールアドレス</label>
+      <input type="email" id="email" th:field="*{email}" required />
+      <div th:if="${#fields.hasErrors('email')}" class="alert-info" th:errors="*{email}">メールアドレスエラー</div>
+    </div>
+
+    <div class="nagoyameshi-flex-end mt-3">
+      <button type="submit" class="nagoyameshi-btn">更新する</button>
+      <a class="nagoyameshi-link-danger" th:href="@{/user}">戻る</a>
+    </div>
+  </form>
+
+  <footer>
+    <p class="text-center">© 2025 なごや飯サイト</p>
+  </footer>
+
+</body>
+</html>

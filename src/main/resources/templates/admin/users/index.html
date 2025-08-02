@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ユーザー一覧</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="nagoyameshi-wrapper">
+    <!-- ナビゲーションバーなどがあればここに挿入 -->
+
+    <div class="container nagoyameshi-container mt-4">
+        <h1 class="mb-4">ユーザー一覧</h1>
+
+        <!-- 検索フォーム -->
+        <form method="get" th:action="@{/admin/users}" class="nagoyameshi-search-form mb-3">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="名前・ふりがな・メールアドレスで検索" class="form-control">
+            <button type="submit" class="btn nagoyameshi-btn mt-2">検索</button>
+        </form>
+
+        <!-- ユーザー一覧テーブル -->
+        <div class="table-responsive nagoyameshi-table">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>名前</th>
+                        <th>ふりがな</th>
+                        <th>メールアドレス</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${userPage.content}">
+                        <td th:text="${user.id}">1</td>
+                        <td th:text="${user.name}">山田 太郎</td>
+                        <td th:text="${user.furigana}">やまだ たろう</td>
+                        <td th:text="${user.email}">example@example.com</td>
+                        <td>
+                            <a th:href="@{/admin/users/{id}(id=${user.id})}" class="btn btn-sm btn-outline-primary">詳細</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ページネーション -->
+        <nav th:if="${userPage.totalPages > 1}">
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${userPage.first} ? 'disabled'">
+                    <a class="page-link nagoyameshi-page-link" th:href="@{/admin/users(page=${userPage.number - 1}, keyword=${keyword})}">前</a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, userPage.totalPages - 1)}"
+                    th:classappend="${userPage.number == i} ? 'active'">
+                    <a class="page-link nagoyameshi-page-link" th:href="@{/admin/users(page=${i}, keyword=${keyword})}" th:text="${i + 1}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${userPage.last} ? 'disabled'">
+                    <a class="page-link nagoyameshi-page-link" th:href="@{/admin/users(page=${userPage.number + 1}, keyword=${keyword})}">次</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <footer class="text-center py-3 mt-auto">
+        <div class="text-muted">© 2025 NagoyaMeshi</div>
+    </footer>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

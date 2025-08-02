@@ -1,0 +1,17 @@
+<!-- templates/reviews/form.html -->
+<div th:fragment="reviewFormFragment">
+    <div>
+        <label for="score">評価：</label>
+        <select id="score" th:field="*{score}">
+            <option value="">選択してください</option>
+            <option th:each="i : ${#numbers.sequence(1,5)}" th:value="${i}" th:text="${i} + ' 点'"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('score')}" th:errors="*{score}" class="error"></div>
+    </div>
+
+    <div>
+        <label for="content">コメント：</label>
+        <textarea id="content" th:field="*{content}" rows="5" cols="40"></textarea>
+        <div th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="error"></div>
+    </div>
+</div>

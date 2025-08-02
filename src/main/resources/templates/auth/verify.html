@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <title>メール認証完了</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+    <div class="container nagoyameshi-container">
+        <h1>メール認証</h1>
+
+        <div th:if="${successMessage}" class="alert alert-info" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <p><a th:href="@{/login}">ログイン画面へ</a></p>
+    </div>
+</body>
+</html>

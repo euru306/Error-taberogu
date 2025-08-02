@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="'レビュー登録 - ' + ${restaurant.name}">レビュー登録</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="nagoyameshi-wrapper">
+
+  <h1 th:text="'レビュー登録 - ' + ${restaurant.name}" class="mb-3">レビュー登録</h1>
+
+  <form th:action="@{'/restaurants/' + ${restaurant.id} + '/reviews/create'}" method="post" th:object="${reviewForm}">
+    <div>
+      <label for="score">評価 (1〜5):</label>
+      <input type="number" id="score" name="score" min="1" max="5" th:field="*{score}" required />
+      <div th:if="${#fields.hasErrors('score')}" class="alert-info" th:errors="*{score}">評価エラー</div>
+    </div>
+
+    <div>
+      <label for="content">レビュー内容:</label>
+      <textarea id="content" name="content" rows="5" cols="40" th:field="*{content}" required></textarea>
+      <div th:if="${#fields.hasErrors('content')}" class="alert-info" th:errors="*{content}">内容エラー</div>
+    </div>
+
+    <div class="nagoyameshi-flex-end mt-3">
+      <button type="submit" class="nagoyameshi-btn">投稿する</button>
+      <a class="nagoyameshi-link-danger" th:href="@{'/restaurants/' + ${restaurant.id} + '/reviews'}">一覧に戻る</a>
+    </div>
+  </form>
+
+  <footer>
+    <p class="text-center">© 2025 なごや飯サイト</p>
+  </footer>
+
+</body>
+</html>

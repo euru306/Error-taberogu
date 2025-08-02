@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>レストラン詳細</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="nagoyameshi-wrapper">
+
+<div class="nagoyameshi-container container">
+    <h1>レストラン詳細</h1>
+
+    <p><strong>名前：</strong> <span th:text="${restaurant.name}"></span></p>
+    <p><strong>説明：</strong> <span th:text="${restaurant.description}" class="nagoyameshi-pre-wrap"></span></p>
+    <p><strong>価格帯：</strong> <span th:text="${restaurant.priceRange}"></span></p>
+    <p><strong>郵便番号：</strong> <span th:text="${restaurant.postalCode}"></span></p>
+    <p><strong>住所：</strong> <span th:text="${restaurant.address}"></span></p>
+    <p><strong>電話番号：</strong> <span th:text="${restaurant.phoneNumber}"></span></p>
+    <p><strong>カテゴリ：</strong> <span th:text="${restaurant.category?.name}">未設定</span></p>
+
+    <a th:href="@{/admin/restaurants}" class="nagoyameshi-link-danger">一覧に戻る</a>
+</div>
+
+</body>
+</html>

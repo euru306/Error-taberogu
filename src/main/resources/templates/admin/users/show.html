@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ユーザー詳細</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" />
+</head>
+<body>
+<div class="nagoyameshi-wrapper">
+    <div class="container nagoyameshi-container mt-4">
+        <h1 class="mb-4">ユーザー詳細</h1>
+
+        <div class="card">
+            <div class="card-body">
+                <p><strong>ID:</strong> <span th:text="${user.id}">1</span></p>
+                <p><strong>名前:</strong> <span th:text="${user.name}">山田 太郎</span></p>
+                <p><strong>ふりがな:</strong> <span th:text="${user.furigana}">やまだ たろう</span></p>
+                <p><strong>メールアドレス:</strong> <span th:text="${user.email}">example@example.com</span></p>
+                <p><strong>電話番号:</strong> <span th:text="${user.phoneNumber}">080-1234-5678</span></p>
+                
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a th:href="@{/admin/users}" class="btn nagoyameshi-btn">一覧に戻る</a>
+        </div>
+    </div>
+
+    <footer class="text-center py-3 mt-auto">
+        <div class="text-muted">© 2025 NagoyaMeshi</div>
+    </footer>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
